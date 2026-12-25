@@ -84,6 +84,7 @@ async function main() {
   await buildHtml('index.html', 'index.html', rewrites);
   await buildHtml('policy.html', 'policy.html');
   await buildHtml('404.html', '404.html');
+  await buildHtml('offer.html', 'offer.html');
 
   console.log('Готово: public/ собран.');
 }
