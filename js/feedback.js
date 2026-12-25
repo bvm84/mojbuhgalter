@@ -9,20 +9,27 @@ document.addEventListener('DOMContentLoaded', function() {
     initContactForm();
 });
 function initMobileMenu() {
-    var btn = document.getElementById('hamburgerBtn') || document.querySelector('.hamburger');
-    var menu = document.getElementById('mobileMenu') || document.querySelector('.menu');
-    var toggler = document.querySelector('.toggler');
+    var btn = document.getElementById('hamburgerBtn');
+    var menu = document.getElementById('mobileMenu');
     if (!btn || !menu) return;
+    function setMenu(open) {
+        btn.classList.toggle('active', open);
+        menu.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
     btn.addEventListener('click', function() {
-        btn.classList.toggle('active');
-        menu.classList.toggle('active');
+        setMenu(!menu.classList.contains('active'));
     });
-    document.querySelectorAll('.menu a, .hamburger-off').forEach(function(link) {
+    document.querySelectorAll('.menu a').forEach(function(link) {
         link.addEventListener('click', function() {
-            btn.classList.remove('active');
-            menu.classList.remove('active');
-            if (toggler) toggler.checked = false;
+            setMenu(false);
         });
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && menu.classList.contains('active')) {
+            setMenu(false);
+            btn.focus();
+        }
     });
 }
 function initHeaderScroll() {
