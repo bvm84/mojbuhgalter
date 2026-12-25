@@ -5,7 +5,6 @@ var REQUEST_TIMEOUT = 10000; // мс
 document.addEventListener('DOMContentLoaded', function() {
     initMobileMenu();
     initHeaderScroll();
-    initScrollAnimations();
     initSmoothScroll();
     initContactForm();
 });
@@ -37,19 +36,6 @@ function initHeaderScroll() {
     var header = document.querySelector('.header');
     window.addEventListener('scroll', function() {
         if (header) header.classList.toggle('scrolled', window.scrollY > 50);
-    });
-}
-function initScrollAnimations() {
-    var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-on-scroll');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.card, .split-layout, .hero-content').forEach(function(el) {
-        observer.observe(el);
     });
 }
 function initSmoothScroll() {
