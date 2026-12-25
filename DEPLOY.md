@@ -24,8 +24,9 @@ npm run build  # → public/
 
 - минифицирует `index.html`, `policy.html` и `404.html`;
 - минифицирует `js/feedback.js` → `public/js/feedback.min.js`;
-- в `public/index.html` заменяет ссылку `js/feedback.js` → `js/feedback.min.js`;
-- копирует `img/*.webp`, `favicon.png`, `robots.txt`, `sitemap.xml`.
+- в `public/index.html` заменяет ссылку `js/feedback.js` → `js/feedback.min.js?v=<хеш>`;
+- копирует `img/*.webp`, `favicon.png`, `robots.txt`, `sitemap.xml`;
+- дописывает `?v=<хеш содержимого>` к ссылкам на кэшируемые файлы (иначе годовой кэш из `firebase.json` маскирует их обновление).
 
 ## Особенности
 
