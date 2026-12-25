@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', function() {
     initHeaderScroll();
     initScrollAnimations();
     initSmoothScroll();
-    initProtectedLinks();
     initContactForm();
 });
 function initMobileMenu() {
@@ -57,14 +56,6 @@ function initSmoothScroll() {
                 });
             }
         });
-    });
-}
-function initProtectedLinks() {
-    document.querySelectorAll('.js-link-p').forEach(function(el) {
-        el.onclick = function() { window.location.href = atob('dGVsOis3OTE2NTAxMzg2NQ=='); };
-    });
-    document.querySelectorAll('.js-link-e').forEach(function(el) {
-        el.onclick = function() { window.location.href = atob('bWFpbHRvOm1vamJ1aGdhbHRlckB5YW5kZXgucnU='); };
     });
 }
 function initContactForm() {
