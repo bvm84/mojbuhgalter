@@ -1,6 +1,7 @@
 var API_BASE = "https://outdoor-event.ru";
 var CLIENT_KEY = "bYX63tTmrIkjBgTyjXeD";
 var counterId = 108234394;
+var REQUEST_TIMEOUT = 10000; // мс
 document.addEventListener('DOMContentLoaded', function() {
     initMobileMenu();
     initHeaderScroll();
@@ -65,6 +66,15 @@ function initSmoothScroll() {
         });
     });
 }
+// fetch с таймаутом: иначе при зависшем запросе кнопка навсегда
+// остаётся в состоянии «Отправка...»
+function fetchWithTimeout(url, options) {
+    if (typeof AbortController === 'undefined') return fetch(url, options);
+    var controller = new AbortController();
+    var timer = setTimeout(function() { controller.abort(); }, REQUEST_TIMEOUT);
+    return fetch(url, Object.assign({}, options, { signal: controller.signal }))
+        .finally(function() { clearTimeout(timer); });
+}
 function initContactForm() {
     var form = document.getElementById('contactForm');
     if (!form) return;
@@ -83,7 +93,8 @@ function initContactForm() {
         btn.classList.add('loading');
         btn.disabled = true;
         try {
-            var nRes = await fetch(API_BASE + "/api/mbfeedback/nonce");
+            var nRes = await fetchWithTimeout(API_BASE + "/api/mbfeedback/nonce");
+            if (!nRes.ok) throw new Error('Ошибка сервера');
             var nData = await nRes.json();
             var formData = new FormData(form);
             var payload = Object.fromEntries(formData);
@@ -91,7 +102,7 @@ function initContactForm() {
             payload.nonce = nData.nonce;
             payload.signature = nData.signature;
             payload.client_key = CLIENT_KEY;
-            var res = await fetch(API_BASE + "/api/mbfeedback", {
+            var res = await fetchWithTimeout(API_BASE + "/api/mbfeedback", {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
