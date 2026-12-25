@@ -24,6 +24,8 @@ npm run build  # минификация + сборка в public/
 
 На push в `main` GitHub Actions выполняет `npm ci && npm run build` и деплоит `public/` в Firebase Hosting (проект `mojbuhgalter-3ea88`). На pull request деплоится preview-канал.
 
+Подробная памятка по выкатке и её особенностям — в [DEPLOY.md](DEPLOY.md).
+
 ## API формы обратной связи
 
 Форма на сайте чисто статическая — данные отправляются на внешний API `https://outdoor-event.ru` (отдельный проект владельца, чтобы не поднимать серверную часть для лендинга). Это осознанное решение, а не ошибка.
