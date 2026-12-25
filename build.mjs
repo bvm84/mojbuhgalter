@@ -44,6 +44,7 @@ async function main() {
   // HTML (в index.html ссылку на feedback.js заменяем на минифицированную)
   await buildHtml('index.html', 'index.html', { 'js/feedback.js': 'js/feedback.min.js' });
   await buildHtml('policy.html', 'policy.html');
+  await buildHtml('404.html', '404.html');
 
   // JS
   fs.mkdirSync(path.join(PUBLIC, 'js'), { recursive: true });

@@ -15,6 +15,7 @@ npm run build  # минификация + сборка в public/
 
 - минифицирует `index.html` → `public/index.html` (в т.ч. встроенный CSS/JS; ссылку на `js/feedback.js` заменяет на `js/feedback.min.js`);
 - минифицирует `policy.html` → `public/policy.html`;
+- минифицирует `404.html` → `public/404.html` (Firebase отдаёт её с кодом 404 вместо главной);
 - минифицирует `js/feedback.js` → `public/js/feedback.min.js`;
 - копирует `img/*.webp`, `favicon.png`, `robots.txt`, `sitemap.xml`.
 

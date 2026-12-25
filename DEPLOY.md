@@ -22,7 +22,7 @@ npm run build  # → public/
 
 ## Что делает сборка (`build.mjs`)
 
-- минифицирует `index.html` и `policy.html`;
+- минифицирует `index.html`, `policy.html` и `404.html`;
 - минифицирует `js/feedback.js` → `public/js/feedback.min.js`;
 - в `public/index.html` заменяет ссылку `js/feedback.js` → `js/feedback.min.js`;
 - копирует `img/*.webp`, `favicon.png`, `robots.txt`, `sitemap.xml`.
