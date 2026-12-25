@@ -6,11 +6,11 @@
 
 1. Коммит пушится в ветку `main`.
 2. Запускается workflow **«Deploy to Firebase Hosting on merge»**:
-   - `actions/checkout@v4`
-   - `actions/setup-node@v4` (Node 22)
+   - `actions/checkout@v5`
+   - `actions/setup-node@v5` (Node 22)
    - `npm ci`
    - `npm run build` → собирает `public/`
-   - `FirebaseExtended/action-hosting-deploy@v0.10.0` → деплой на канал `live`
+   - `FirebaseExtended/action-hosting-deploy@v0.11.0` → деплой на канал `live`
 3. На pull request запускается **«Deploy to Firebase Hosting on PR»** → preview-канал (ссылка на превью появляется в PR).
 
 ## Локальная сборка (для проверки перед push)
