@@ -1,13 +1,29 @@
 # mojbuhgalter
-Mojbuhgalter landing page
 
-Dependies: 
-- minify
-Deploy procedure:
-Ctrl+Shift+P -> Minify
-Copy minified files to public, rename files.
+Mojbuhgalter landing page — статический сайт частного бухгалтера (ИП Копылова М. А., г. Долгопрудный).
 
-git add .
-git commit -m "Message"
-git push
+## Сборка
 
+Сайт собирается в каталог `public/` (это артефакт сборки, в git он не хранится — прописан в `.gitignore`).
+
+```bash
+npm install    # один раз
+npm run build  # минификация + сборка в public/
+```
+
+Что делает `npm run build` (скрипт `build.mjs`):
+
+- минифицирует `index.html` → `public/index.html` (в т.ч. встроенный CSS/JS; ссылку на `js/feedback.js` заменяет на `js/feedback.min.js`);
+- минифицирует `policy.html` → `public/policy.html`;
+- минифицирует `js/feedback.js` → `public/js/feedback.min.js`;
+- копирует `img/*.webp`, `favicon.png`, `robots.txt`, `sitemap.xml`.
+
+Источник правды — файлы в корне (`index.html`, `js/feedback.js`, `policy.html`, `img/`, …). Локально можно открывать `index.html` напрямую — он ссылается на исходный `js/feedback.js`.
+
+## Деплой
+
+На push в `main` GitHub Actions выполняет `npm ci && npm run build` и деплоит `public/` в Firebase Hosting (проект `mojbuhgalter-3ea88`). На pull request деплоится preview-канал.
+
+## API формы обратной связи
+
+Форма на сайте чисто статическая — данные отправляются на внешний API `https://outdoor-event.ru` (отдельный проект владельца, чтобы не поднимать серверную часть для лендинга). Это осознанное решение, а не ошибка.

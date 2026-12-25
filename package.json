@@ -1,0 +1,14 @@
+{
+  "name": "mojbuhgalter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mojbuhgalter landing page — статический сайт, сборка в public/",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.31.0"
+  }
+}

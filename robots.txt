@@ -1,10 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /api/          # Закрываем системные пути, если они есть
-Disallow: /admin/        # На будущее, если появится админка
-Disallow: *?             # Закрываем мусорные параметры в URL (защита от дублей)
+Disallow: /api/
+Disallow: /admin/
+Disallow: /*?
 
-# Указываем путь к карте сайта (если она есть)
-Sitemap: https://mojbuhgalter.ru
-
-Host: https://mojbuhgalter.ru
+Sitemap: https://mojbuhgalter.ru/sitemap.xml

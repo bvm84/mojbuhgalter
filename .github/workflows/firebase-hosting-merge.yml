@@ -7,11 +7,16 @@ jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
     steps:
-      # Обновляем версию с v2 на v4 (поддерживает Node.js 24)
       - uses: actions/checkout@v4
-      
-      # FirebaseExtended обычно сам обновляет рантайм внутри v0, 
-      # но мы добавим флаг принудительного перехода на Node 24
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
       - uses: FirebaseExtended/action-hosting-deploy@v0.10.0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'

@@ -72,6 +72,7 @@ function initContactForm() {
     if (!form) return;
     form.onsubmit = async function(e) {
         e.preventDefault();
+        if (form.elements['h_pot'] && form.elements['h_pot'].value) return; // honeypot: отсекаем ботов
         var btn = document.getElementById('submitBtn');
         var msgBox = document.getElementById('formMessage');   
         msgBox.innerHTML = '';
